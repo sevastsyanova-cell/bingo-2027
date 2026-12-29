@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Бинго 2027 — игра достижений</title>
+<title>Бинго 2027 — поиграй в свой год</title>
 <style>
 :root{--bg:#fdf6f4;--card:#fff;--rose:#b85c7a;--rose-dark:#8f3f5b;--rose-soft:#f7e1e8;--line:#ecd0d7;--text:#3b2a30;--muted:#8a6f78;--ph:#c9a8b0;--shadow:0 10px 30px rgba(120,60,80,.08)}
 *{box-sizing:border-box}
@@ -90,13 +90,24 @@ body{margin:0;background:radial-gradient(circle at top,#fff 0%,var(--bg) 60%);co
 .contact-block{text-align:center;font-size:12px;color:var(--muted);margin-top:26px;line-height:1.9}
 .contact-block .cb-title{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-size:14px;color:var(--rose-dark);margin-bottom:10px}
 .contact-block a{color:var(--rose);text-decoration:none;font-weight:600;display:inline-block;padding:2px 0}
+.homescreen-block{background:linear-gradient(135deg,#fff7f9,#fff);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:22px}
+.homescreen-block .hs-title{font-size:13px;font-weight:600;color:var(--rose-dark);text-align:center;line-height:1.5;margin-bottom:10px}
+.homescreen-block .hs-sub{font-size:11px;color:var(--muted);text-align:center;margin-bottom:14px;line-height:1.5}
+.homescreen-block details{margin-bottom:6px;border-radius:10px;background:#fff;border:1px solid var(--line)}
+.homescreen-block details:last-child{margin-bottom:0}
+.homescreen-block summary{font-size:12px;font-weight:600;color:var(--rose);padding:10px 12px;cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+.homescreen-block summary::-webkit-details-marker{display:none}
+.homescreen-block summary::after{content:'▸';color:var(--rose);font-size:11px;transition:transform .15s ease}
+.homescreen-block details[open] summary::after{transform:rotate(90deg)}
+.homescreen-block ol{font-size:12px;color:var(--muted);line-height:1.65;padding:0 14px 12px 30px;margin:0}
+.homescreen-block ol li{padding:2px 0}
 @media (max-width:380px){.cell{min-height:62px}.cell-text{font-size:9.5px}.cell-text.ph{font-size:8.5px}.board-header{font-size:9px}}
 </style>
 </head>
 <body>
 <div class="container">
   <div class="top">
-    <div class="kicker">Игра достижений</div>
+    <div class="kicker">Поиграй в свой год</div>
     <h1>Бинго 2027</h1>
     <p>25 клеток вместо скучного списка задач. Заполняй, зачёркивай, собирай ряды, столбцы и диагонали — и награждай себя.</p>
   </div>
@@ -132,6 +143,9 @@ body{margin:0;background:radial-gradient(circle at top,#fff 0%,var(--bg) 60%);co
         <div class="field"><label>За третье бинго</label><input id="rewardThird" placeholder="Спа-день"></div>
         <div class="field"><label>За всю сетку</label><input id="rewardFull" placeholder="Главный приз"></div>
       </div>
+      <div style="text-align:center;margin-top:10px">
+        <button class="btn btn-secondary btn-small" onclick="finishRoundConfirm()">Завершить текущий раунд</button>
+      </div>
     </div>
 
     <div class="card">
@@ -145,6 +159,31 @@ body{margin:0;background:radial-gradient(circle at top,#fff 0%,var(--bg) 60%);co
       <h2>Архив раундов</h2>
       <p class="hint">Прошлые раунды, которые ты закрыла. Внутри — все сферы и цели.</p>
       <div id="archiveList"></div>
+    </div>
+
+    <div class="homescreen-block">
+      <div class="hs-title">📱 Сохрани бинго на экран «Домой»</div>
+      <div class="hs-sub">— и оно откроется как приложение</div>
+
+      <details>
+        <summary>Как это сделать на iPhone</summary>
+        <ol>
+          <li>Открой сайт в Safari.</li>
+          <li>Нажми «Поделиться» (квадрат со стрелкой вверх).</li>
+          <li>Выбери «На экран "Домой"».</li>
+          <li>Назови, например, «Бинго 2027».</li>
+        </ol>
+      </details>
+
+      <details>
+        <summary>Как это сделать на Android</summary>
+        <ol>
+          <li>Открой сайт в Chrome.</li>
+          <li>Нажми меню (три точки).</li>
+          <li>Выбери «Добавить на главный экран».</li>
+          <li>Назови, например, «Бинго 2027».</li>
+        </ol>
+      </details>
     </div>
 
     <div class="contact-block">
@@ -228,7 +267,7 @@ body{margin:0;background:radial-gradient(circle at top,#fff 0%,var(--bg) 60%);co
 
         <h3>Пять шагов</h3>
         <p><strong>1. Заполни сетку за один вечер.</strong> Впиши по 5 целей в каждую сферу — в столбец под её названием. В «Отношениях» их 4: центр уже занят. В каждом столбце смешивай большие и маленькие цели.</p>
-        <p><strong>2. Центр — твоя бонусная клетка.</strong> «Подарок себе» ничего не требует. Сделай себе подарок в первую же неделю и зачеркни клетку — так ты стартуешь с форой.</p>
+        <p><strong>2. Центр — твоя бонусная клетка.</strong> «Подарок себе» ничего не требует. Сделай себе подарок в первую же неделю и зачеркни клетку — так ты стартуешь с форы.</p>
         <p><strong>3. Сделала — зачеркни.</strong> Тапни по клетке, впиши цель и отметь «Сделано». Клетка станет розовой, текст зачёркнут.</p>
         <p><strong>4. Награждай себя за каждое бинго.</strong> Впиши награды заранее, внизу сетки: за первое бинго, за второе, за третье и главный приз — за всю сетку.</p>
         <p><strong>5. Заходи и зачёркивай.</strong> Бинго живёт в телефоне — открывай его регулярно, отмечай сделанное и смотри, сколько клеток закрыто. Раз в месяц сверяйся с вкладкой «Чек-ап»: сколько из 25. Так ты видишь движение, а не забываешь про поле до декабря.</p>
@@ -255,14 +294,14 @@ body{margin:0;background:radial-gradient(circle at top,#fff 0%,var(--bg) 60%);co
 </div>
 
 <script>
-const STORAGE='bingo2027-v3';
-const MINI_STORAGE='bingo2027-mini-v3';
+const STORAGE='bingo2027-v4';
+const MINI_STORAGE='bingo2027-mini-v4';
 const CENTER_COL=2, CENTER_ROW=2;
 const DEFAULT_LIB=['Деньги','Тело','Отношения','Развитие','Отдых','Дом','Творчество','Дух','Работа','Здоровье','Материнство','Дружба'];
 const PLACEHOLDERS={
   'Деньги':['Отложить 3 зарплаты','Открыть брокерский счёт','Поднять чек на услуги','Посчитать все расходы','Купить квартиру'],
   'Тело':['Пилатес 2 раза в неделю','Пробежать 5 км','Месяц до 23:00','Завтраки дома','Новая стрижка'],
-  'Отношения':['Встречи с подругами','Свидание с собой','Звонить маме','3 нетворкинга',''],
+  'Отношения':['Встречи с подругами','Свидание с собой','','Звонить маме','3 нетворкинга'],
   'Развитие':['Прочитать 12 книг','Пройти курс','30 рилсов','Английский B1','Книга про бизнес'],
   'Отдых':['5 дней в Стамбуле','Мастер-класс по керамике','Выходной без телефона','Спа-день','Концерт любимой группы']
 };
@@ -275,7 +314,6 @@ function makeColumn(name){
   if(name==='Отношения') cells[CENTER_ROW]=centerCell();
   return {name,cells};
 }
-
 function defaultState(){
   return {
     playerName:'',
@@ -296,9 +334,6 @@ function defaultState(){
   };
 }
 function defaultMini(){
-  const cells=emptyCells();
-  cells[2]={text:'подарок себе',done:true,fixed:true};
-  // 5x5 mini: center at row 2 col 2
   return {cells:Array.from({length:25},(_,i)=>{
     if(i===12) return {text:'подарок себе',done:true,fixed:true};
     return {text:'',done:false};
@@ -312,12 +347,15 @@ function loadState(){
     const s=JSON.parse(raw);
     const base=defaultState();
     const merged={...base,...s};
-    merged.libraries=s.libraries&&Array.isArray(s.libraries)?s.libraries:base.libraries;
+    merged.libraries=Array.isArray(s.libraries)&&s.libraries.length>0?s.libraries:base.libraries;
     merged.rewards={...base.rewards,...(s.rewards||{})};
     merged.firstMoves=Array.isArray(s.firstMoves)&&s.firstMoves.length===5?s.firstMoves.map(r=>({cell:r.cell||'',step:r.step||'',deadline:r.deadline||''})):base.firstMoves;
     merged.monthly=Array.isArray(s.monthly)&&s.monthly.length===12?s.monthly:base.monthly;
     merged.bingoLines=Array.isArray(s.bingoLines)?s.bingoLines:[];
-    merged.bingoHistory=Array.isArray(s.bingoHistory)?s.bingoHistory:[];
+    merged.bingoHistory=Array.isArray(s.bingoHistory)?s.bingoHistory.map(item=>{
+      if(typeof item==='string') return {line:item,roundNumber:1,roundCount:0};
+      return item;
+    }):[];
     merged.archive=Array.isArray(s.archive)?s.archive:[];
     if(s.round&&Array.isArray(s.round.columns)&&s.round.columns.length===5){
       merged.round={
@@ -376,10 +414,7 @@ function placeholderFor(sphereName,row){
   if(arr&&arr[row]) return arr[row];
   return 'Твоя цель';
 }
-
-function isColumnClosed(col){
-  return col.cells.every(c=>c.done);
-}
+function isColumnClosed(col){return col.cells.every(c=>c.done)}
 function getCompleteLines(columns){
   const lines=[];
   for(let r=0;r<5;r++){
@@ -406,18 +441,17 @@ function renderBoard(el,cells,headers,type){
     });
   }
   if(type==='annual'){
-    state.round.columns.forEach((col,ci)=>{
-      col.cells.forEach((cell,ri)=>{
-        el.appendChild(makeCell(cell,ci,ri,type));
-      });
-    });
+    for(let ri=0;ri<5;ri++){
+      for(let ci=0;ci<5;ci++){
+        el.appendChild(makeCell(state.round.columns[ci].cells[ri],ci,ri,type));
+      }
+    }
   }else{
     mini.cells.forEach((cell,i)=>{
       el.appendChild(makeMiniCell(cell,i));
     });
   }
 }
-
 function makeCell(cell,ci,ri,type){
   const b=document.createElement('button');
   b.type='button';
@@ -425,7 +459,7 @@ function makeCell(cell,ci,ri,type){
   b.className='cell'+(cell.done?' done':'')+(isCenter?' center':'');
   let inner='';
   if(cell.text){
-    inner+=`<span class="cell-text${cell.done?'':''}">${esc(cell.text)}</span>`;
+    inner+=`<span class="cell-text">${esc(cell.text)}</span>`;
   }else if(!isCenter){
     inner+=`<span class="cell-text ph">${esc(placeholderFor(state.round.columns[ci].name,ri))}</span>`;
   }
@@ -434,7 +468,6 @@ function makeCell(cell,ci,ri,type){
   b.addEventListener('click',()=>openCellModal(ci,ri,type));
   return b;
 }
-
 function makeMiniCell(cell,i){
   const b=document.createElement('button');
   b.type='button';
@@ -455,16 +488,12 @@ function makeMiniCell(cell,i){
 function renderBoards(){
   renderBoard(document.getElementById('annualBoard'),null,[state.round.columns[0].name,state.round.columns[1].name,state.round.columns[2].name,state.round.columns[3].name,state.round.columns[4].name],'annual');
   renderBoard(document.getElementById('miniBoard'),null,null,'mini');
-
   const done=state.round.columns.reduce((s,col)=>s+col.cells.filter(c=>c.done).length,0);
-  const total=25;
-  const lines=getCompleteLines(state.round.columns);
-  document.getElementById('progressFill').style.width=(done/total*100)+'%';
+  document.getElementById('progressFill').style.width=(done/25*100)+'%';
   document.getElementById('progressText').innerHTML=`Закрыто <span>${done}</span> из 25 · Бинго <span>×${state.bingoHistory.length}</span>`;
   renderDeck();
   renderArchive();
 }
-
 function renderDeck(){
   const el=document.getElementById('deckList');
   if(state.round.deck.length===0){
@@ -473,14 +502,10 @@ function renderDeck(){
   }
   el.innerHTML=state.round.deck.map(d=>`<span class="deck-pill">${esc(d)}</span>`).join('');
 }
-
 function renderArchive(){
   const card=document.getElementById('archiveCard');
   const list=document.getElementById('archiveList');
-  if(state.archive.length===0){
-    card.style.display='none';
-    return;
-  }
+  if(state.archive.length===0){card.style.display='none';return;}
   card.style.display='block';
   list.innerHTML=state.archive.slice().reverse().map(r=>{
     const colsHTML=r.columns.map(col=>{
@@ -514,48 +539,76 @@ function openCellModal(ci,ri,type){
   modalOverlay.classList.add('active');
 }
 
+function rewardForCount(n){
+  if(n===1) return state.rewards.first;
+  if(n===2) return state.rewards.second;
+  if(n===3) return state.rewards.third;
+  return '';
+}
+
 function saveCell(){
   if(!editing||editing.type!=='annual') return;
   const text=document.getElementById('cellText').value.trim();
   const done=document.getElementById('cellDone').checked;
-  const wasClosed=isColumnClosed(state.round.columns[editing.ci]);
-  state.round.columns[editing.ci].cells[editing.ri]={text,done};
-  const nowClosed=isColumnClosed(state.round.columns[editing.ci]);
+  const ci=editing.ci, ri=editing.ri;
+  const wasClosed=isColumnClosed(state.round.columns[ci]);
+  state.round.columns[ci].cells[ri]={text,done};
+  const nowClosed=isColumnClosed(state.round.columns[ci]);
+  const newlyClosedColumn=!wasClosed&&nowClosed;
+  const isFullBoard=state.round.columns.every(c=>isColumnClosed(c));
   saveState();
   closeModal();
   renderBoards();
-  // check new bingo lines
+
+  const prevBingoLines=state.bingoLines.length;
   const newLines=getCompleteLines(state.round.columns).filter(k=>!state.bingoLines.includes(k));
+
   if(newLines.length>0){
     state.bingoLines.push(...newLines);
-    newLines.forEach(k=>state.bingoHistory.push({line:k,reward:rewardForCount(state.bingoHistory.length+1)}));
+    newLines.forEach((line,i)=>{
+      const roundCount=prevBingoLines+i+1;
+      state.bingoHistory.push({line,roundNumber:state.round.number,roundCount});
+    });
     saveState();
-    showBingoModal(newLines);
+    renderBoards();
+    showBingoModal(newLines,prevBingoLines,()=>{
+      if(isFullBoard) showFullBoardModal();
+      else if(newlyClosedColumn) openColumnClosedModal(ci);
+    });
     return;
   }
-  // check newly closed column
-  if(!wasClosed&&nowClosed){
-    openColumnClosedModal(editing.ci);
-  }
+  if(newlyClosedColumn){openColumnClosedModal(ci);return;}
+  if(isFullBoard && !state.round.allClosedAsked){showFullBoardModal();}
 }
 
-function rewardForCount(n){
-  if(n===1) return state.rewards.first||'';
-  if(n===2) return state.rewards.second||'';
-  if(n===3) return state.rewards.third||'';
-  return state.rewards.full||'';
-}
-
-function showBingoModal(lines){
-  const n=state.bingoHistory.length;
-  const lastReward=state.bingoHistory[state.bingoHistory.length-1].reward;
-  const rewardText=lastReward||(n===1?state.rewards.first:n===2?state.rewards.second:n===3?state.rewards.third:state.rewards.full);
+function showBingoModal(lines,prevLength,onClose){
+  const newCount=lines.length;
+  const totalInRound=state.bingoLines.length;
+  const newBingos=state.bingoHistory.slice(-newCount);
+  const rewards=[...new Set(newBingos.map(b=>rewardForCount(b.roundCount)).filter(Boolean))];
+  const title=newCount===1?'Бинго!':`${newCount} бинго!`;
+  const body=newCount===1?'Линия закрыта.':`Линий закрыто: ${newCount}. Всего в раунде: ${totalInRound}.`;
   modalCard.innerHTML=`
     <div class="m-emoji">🎉</div>
-    <div class="m-title">Бинго!</div>
-    <div class="m-body" style="text-align:center">${lines.length>1?`Закрыто линий: ${lines.length}`:'Линия закрыта.'}</div>
-    ${rewardText?`<div class="m-body" style="text-align:center;color:var(--rose-dark);font-weight:600">Твоя награда: ${esc(rewardText)}</div>`:'<div class="m-body" style="text-align:center">Придумай награду заранее — впиши её в разделе «Мои награды».</div>'}
+    <div class="m-title">${esc(title)}</div>
+    <div class="m-body" style="text-align:center">${esc(body)}</div>
+    ${rewards.length>0?`<div class="m-body" style="text-align:center;color:var(--rose-dark);font-weight:600">${rewards.length===1?'Твоя награда':'Твои награды'}: ${esc(rewards.join(', '))}</div>`:''}
     <button class="btn btn-primary" onclick="closeModal()">Закрыть</button>`;
+  modalOverlay.classList.add('active');
+  window._bingoCloseCallback=onClose;
+}
+
+function showFullBoardModal(){
+  state.round.allClosedAsked=true;
+  saveState();
+  const prize=state.mainPrize;
+  modalCard.innerHTML=`
+    <div class="m-emoji">🏆</div>
+    <div class="m-title">Ты закрыла Бинго?</div>
+    <div class="m-body" style="text-align:center">Все 25 клеток закрыты. Это финиш раунда — он уйдёт в архив, а ты начнёшь новый.</div>
+    ${prize?`<div class="m-body" style="text-align:center;color:var(--rose-dark);font-weight:600">Главный приз: ${esc(prize)}</div>`:`<div class="m-body" style="text-align:center">Придумай главный приз заранее — поле «Главный приз» наверху.</div>`}
+    <button class="btn btn-primary" onclick="finishRound()">Да, закрыла</button>
+    <button class="btn btn-secondary" onclick="closeModal()">Ещё нет</button>`;
   modalOverlay.classList.add('active');
 }
 
@@ -589,7 +642,6 @@ function pickDeckSphere(ci,idx){
   renderBoards();
   checkAllClosed();
 }
-
 function leaveColumnClosed(ci){
   closeModal();
   checkAllClosed();
@@ -598,34 +650,17 @@ function leaveColumnClosed(ci){
 function checkAllClosed(){
   const allClosed=state.round.columns.every(c=>isColumnClosed(c));
   if(allClosed&&!state.round.allClosedAsked){
-    state.round.allClosedAsked=true;
-    saveState();
-    modalCard.innerHTML=`
-      <div class="m-emoji">🏆</div>
-      <div class="m-title">Ты закрыла Бинго?</div>
-      <div class="m-body" style="text-align:center">Все 5 колонок закрыты. Раунд можно завершить — он уйдёт в архив, а ты начнёшь новый.</div>
-      <button class="btn btn-primary" onclick="finishRound()">Да, закрыла</button>
-      <button class="btn btn-secondary" onclick="closeModal()">Ещё нет</button>`;
-    modalOverlay.classList.add('active');
+    showFullBoardModal();
   }
 }
 
 function finishRound(){
-  // archive current round
   state.archive.push({
     number:state.round.number,
     mainPrize:state.mainPrize,
     columns:JSON.parse(JSON.stringify(state.round.columns))
   });
-  // new round
   const prevNames=state.round.columns.map(c=>c.name);
-  const libs=state.libraries.filter(l=>!prevNames.includes(l));
-  const newCols=[];
-  const usedNames=new Set();
-  prevNames.forEach(n=>{
-    if(!usedNames.has(n)){newCols.push(makeColumn(n));usedNames.add(n)}
-  });
-  // start new round: use same 5 sphere names as default, deck empty
   state.round={
     number:state.round.number+1,
     columns:prevNames.map(n=>makeColumn(n)),
@@ -636,6 +671,10 @@ function finishRound(){
   saveState();
   closeModal();
   renderBoards();
+}
+function finishRoundConfirm(){
+  if(!confirm('Завершить текущий раунд? Он уйдёт в архив, а ты начнёшь новый.')) return;
+  finishRound();
 }
 
 function openColumnModal(ci){
@@ -652,7 +691,6 @@ function openColumnModal(ci){
     <button class="btn btn-secondary" onclick="closeModal()">Закрыть</button>`;
   modalOverlay.classList.add('active');
 }
-
 function saveColumnName(){
   const name=document.getElementById('colNameInput').value.trim();
   if(!name) return;
@@ -667,26 +705,23 @@ function saveColumnName(){
 function openAddSphere(){
   spherePickContext={mode:'deck'};
   const current=state.round.columns.map(c=>c.name);
-  const options=state.libraries.filter(l=>!current.includes(l));
-  const deckOpts=options.filter(l=>!state.round.deck.includes(l));
+  const options=state.libraries.filter(l=>!current.includes(l)&&!state.round.deck.includes(l));
   modalCard.innerHTML=`
     <div class="m-date">Колода</div>
     <div class="m-title">Добавить сферу</div>
     <div class="m-body">Выбери из библиотеки или впиши своё название.</div>
-    ${deckOpts.length>0?`<div style="margin-bottom:10px">${deckOpts.map(o=>`<button class="btn btn-secondary" style="margin-bottom:6px" onclick="addSphereToDeck('${esc(o)}')">${esc(o)}</button>`).join('')}</div>`:''}
+    ${options.length>0?`<div style="margin-bottom:10px">${options.map(o=>`<button class="btn btn-secondary" style="margin-bottom:6px" onclick="addSphereToDeck('${esc(o)}')">${esc(o)}</button>`).join('')}</div>`:''}
     <input type="text" id="customSphere" placeholder="Своё название">
     <button class="btn btn-primary" onclick="addCustomSphere()">Добавить своё</button>
     <button class="btn btn-secondary" onclick="closeModal()">Закрыть</button>`;
   modalOverlay.classList.add('active');
 }
-
 function addSphereToDeck(name){
   if(!state.round.deck.includes(name)) state.round.deck.push(name);
   saveState();
   closeModal();
   renderBoards();
 }
-
 function addCustomSphere(){
   const name=document.getElementById('customSphere').value.trim();
   if(!name) return;
@@ -698,27 +733,23 @@ function addCustomSphere(){
 }
 
 function openAddSphereFromColumn(ci){
-  spherePickContext={mode:'fromColumn',ci};
   const current=state.round.columns.map(c=>c.name);
-  const options=state.libraries.filter(l=>!current.includes(l));
-  const deckOpts=options.filter(l=>!state.round.deck.includes(l));
+  const options=state.libraries.filter(l=>!current.includes(l)&&!state.round.deck.includes(l));
   modalCard.innerHTML=`
     <div class="m-date">Колода</div>
     <div class="m-title">Добавить сферу в колоду</div>
     <div class="m-body">Выбери из библиотеки или впиши своё название. Сфера попадёт в колоду.</div>
-    ${deckOpts.length>0?`<div style="margin-bottom:10px">${deckOpts.map(o=>`<button class="btn btn-secondary" style="margin-bottom:6px" onclick="addSphereFromColumn('${esc(o)}',${ci})">${esc(o)}</button>`).join('')}</div>`:''}
+    ${options.length>0?`<div style="margin-bottom:10px">${options.map(o=>`<button class="btn btn-secondary" style="margin-bottom:6px" onclick="addSphereFromColumn('${esc(o)}',${ci})">${esc(o)}</button>`).join('')}</div>`:''}
     <input type="text" id="customSphere" placeholder="Своё название">
     <button class="btn btn-primary" onclick="addCustomSphereFromColumn(${ci})">Добавить своё</button>
     <button class="btn btn-secondary" onclick="closeModal()">Закрыть</button>`;
   modalOverlay.classList.add('active');
 }
-
 function addSphereFromColumn(name,ci){
   if(!state.round.deck.includes(name)) state.round.deck.push(name);
   saveState();
   pickDeckSphere(ci,state.round.deck.indexOf(name));
 }
-
 function addCustomSphereFromColumn(ci){
   const name=document.getElementById('customSphere').value.trim();
   if(!name) return;
@@ -749,7 +780,6 @@ function openMiniModal(i){
     <button class="btn btn-secondary" onclick="closeModal()">Закрыть</button>`;
   modalOverlay.classList.add('active');
 }
-
 function saveMiniCell(){
   if(!editing||editing.type!=='mini') return;
   const text=document.getElementById('cellText').value.trim();
@@ -759,7 +789,6 @@ function saveMiniCell(){
   closeModal();
   renderBoards();
 }
-
 function resetMini(){
   if(!confirm('Начать новый раунд? Все мини-цели и отметки будут очищены.')) return;
   mini=defaultMini();
@@ -768,7 +797,13 @@ function resetMini(){
   renderBoards();
 }
 
-function closeModal(){modalOverlay.classList.remove('active');editing=null;columnEdit=null;spherePickContext=null}
+function closeModal(){
+  modalOverlay.classList.remove('active');
+  editing=null;columnEdit=null;spherePickContext=null;
+  const cb=window._bingoCloseCallback;
+  window._bingoCloseCallback=null;
+  if(cb) cb();
+}
 
 function renderFirstMoves(){
   const c=document.getElementById('firstMoves');
@@ -786,7 +821,6 @@ function renderFirstMoves(){
     });
   });
 }
-
 function renderMonthly(){
   const c=document.getElementById('monthly');
   c.innerHTML=MONTHS.map((m,i)=>`
@@ -803,7 +837,6 @@ function renderMonthly(){
     });
   });
 }
-
 function initInputs(){
   const player=document.getElementById('playerName');
   player.value=state.playerName||'';
