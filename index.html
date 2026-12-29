@@ -109,7 +109,7 @@ body{margin:0;background:radial-gradient(circle at top,#fff 0%,var(--bg) 60%);co
   <div class="top">
     <div class="kicker">Поиграй в свой год</div>
     <h1>Бинго 2027</h1>
-    <p>25 клеток вместо скучного списка задач. Заполняй, зачёркивай, собирай ряды, столбцы и диагонали — и награждай себя.</p>
+    <p>25 клеток вместо скучного списка задач. Заполняй, зачёркивай, собирай ряды, столбцы и диагонали и награждай себя!</p>
   </div>
   <nav class="tabs">
     <button class="tab active" data-tab="annual">Моё бинго</button>
@@ -294,8 +294,8 @@ body{margin:0;background:radial-gradient(circle at top,#fff 0%,var(--bg) 60%);co
 </div>
 
 <script>
-const STORAGE='bingo2027-v4';
-const MINI_STORAGE='bingo2027-mini-v4';
+const STORAGE='bingo2027-v5';
+const MINI_STORAGE='bingo2027-mini-v5';
 const CENTER_COL=2, CENTER_ROW=2;
 const DEFAULT_LIB=['Деньги','Тело','Отношения','Развитие','Отдых','Дом','Творчество','Дух','Работа','Здоровье','Материнство','Дружба'];
 const PLACEHOLDERS={
@@ -309,9 +309,9 @@ const MONTHS=['Янв','Фев','Мар','Апр','Май','Июн','Июл','А
 
 function emptyCells(){return Array.from({length:5},()=>({text:'',done:false}))}
 function centerCell(){return {text:'подарок себе',done:true,fixed:true}}
-function makeColumn(name){
+function makeColumn(name, isCenterCol){
   const cells=emptyCells();
-  if(name==='Отношения') cells[CENTER_ROW]=centerCell();
+  if(isCenterCol) cells[CENTER_ROW]=centerCell();
   return {name,cells};
 }
 function defaultState(){
@@ -327,7 +327,13 @@ function defaultState(){
     archive:[],
     round:{
       number:1,
-      columns:[makeColumn('Деньги'),makeColumn('Тело'),makeColumn('Отношения'),makeColumn('Развитие'),makeColumn('Отдых')],
+      columns:[
+        makeColumn('Деньги', false),
+        makeColumn('Тело', false),
+        makeColumn('Отношения', true),
+        makeColumn('Развитие', false),
+        makeColumn('Отдых', false)
+      ],
       deck:[],
       allClosedAsked:false
     }
@@ -361,13 +367,14 @@ function loadState(){
       merged.round={
         number:s.round.number||1,
         columns:s.round.columns.map((col,ci)=>{
+          const isCenterCol=(ci===CENTER_COL);
           const cells=Array.isArray(col.cells)&&col.cells.length===5
             ?col.cells.map((cell,ri)=>{
-              const isCenter=(ci===CENTER_COL&&ri===CENTER_ROW);
+              const isCenter=(isCenterCol&&ri===CENTER_ROW);
               return {text:isCenter?'подарок себе':(cell.text||''),done:isCenter?true:!!cell.done,fixed:isCenter||undefined};
             })
             :emptyCells();
-          if(ci===CENTER_COL) cells[CENTER_ROW]=centerCell();
+          if(isCenterCol) cells[CENTER_ROW]=centerCell();
           return {name:col.name||'Сфера',cells};
         }),
         deck:Array.isArray(s.round.deck)?s.round.deck:[],
@@ -428,6 +435,16 @@ function getCompleteLines(columns){
   return lines;
 }
 
+function ensureCenter(){
+  const col=state.round.columns[CENTER_COL];
+  if(!col) return;
+  const cell=col.cells[CENTER_ROW];
+  if(!cell||!cell.fixed||cell.text!=='подарок себе'||!cell.done){
+    col.cells[CENTER_ROW]=centerCell();
+    saveState();
+  }
+}
+
 function renderBoard(el,cells,headers,type){
   el.innerHTML='';
   if(headers){
@@ -486,6 +503,7 @@ function makeMiniCell(cell,i){
 }
 
 function renderBoards(){
+  ensureCenter();
   renderBoard(document.getElementById('annualBoard'),null,[state.round.columns[0].name,state.round.columns[1].name,state.round.columns[2].name,state.round.columns[3].name,state.round.columns[4].name],'annual');
   renderBoard(document.getElementById('miniBoard'),null,null,'mini');
   const done=state.round.columns.reduce((s,col)=>s+col.cells.filter(c=>c.done).length,0);
@@ -635,7 +653,7 @@ function openColumnClosedModal(ci){
 function pickDeckSphere(ci,idx){
   const name=state.round.deck[idx];
   state.round.deck.splice(idx,1);
-  state.round.columns[ci]=makeColumn(name);
+  state.round.columns[ci]=makeColumn(name, ci===CENTER_COL);
   state.round.allClosedAsked=false;
   saveState();
   closeModal();
@@ -663,7 +681,7 @@ function finishRound(){
   const prevNames=state.round.columns.map(c=>c.name);
   state.round={
     number:state.round.number+1,
-    columns:prevNames.map(n=>makeColumn(n)),
+    columns:prevNames.map((n,i)=>makeColumn(n, i===CENTER_COL)),
     deck:[],
     allClosedAsked:false
   };
